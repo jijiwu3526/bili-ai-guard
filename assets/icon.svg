@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="64" y1="26" x2="64" y2="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#E0F2FE" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <!-- 96x96 centered rounded square inside 128x128 canvas (16px transparent padding per CWS spec) -->
+  <rect x="16" y="16" width="96" height="96" rx="22" fill="url(#bg)"/>
+  <!-- Shield silhouette -->
+  <path d="M64 30 L90 40 V62 C90 78.5 78.8 92.2 64 98 C49.2 92.2 38 78.5 38 62 V40 Z" fill="url(#shield)"/>
+  <!-- Play triangle inside shield -->
+  <path d="M56 50.5 L77 62.5 L56 74.5 Z" fill="#1D4ED8"/>
+  <!-- Small AI focus dot/spark -->
+  <circle cx="88" cy="36" r="7" fill="#FBBF24" stroke="#FFFFFF" stroke-width="2.5"/>
+</svg>

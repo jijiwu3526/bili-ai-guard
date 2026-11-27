@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body { width: 310px; padding: 14px; font-family: system-ui, sans-serif; font-size: 13px; color: #1e293b; }
+    h3 { margin: 0 0 12px; font-size: 15px; }
+    label { display: block; margin-top: 10px; font-weight: 600; }
+    input[type="text"], input[type="password"], select, textarea {
+      width: 100%; box-sizing: border-box; margin-top: 4px; padding: 6px 8px;
+      border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px;
+    }
+    .row { display: flex; align-items: center; justify-content: space-between; }
+    .hint { margin-top: 4px; font-size: 11px; color: #64748b; }
+    .hint.ok { color: #16a34a; }
+    .hint.warn { color: #d97706; }
+    button {
+      margin-top: 14px; width: 100%; padding: 8px; border: none; border-radius: 6px;
+      background: #2563eb; color: #fff; font-weight: 600; cursor: pointer;
+    }
+    #status { margin-top: 8px; text-align: center; color: #16a34a; font-size: 12px; min-height: 16px; }
+    #status.err { color: #dc2626; }
+  </style>
+</head>
+<body>
+  <h3>🎯 B站 AI 学习监督</h3>
+  <div class="row">
+    <span>启用监督</span>
+    <input type="checkbox" id="enabled" />
+  </div>
+
+  <label>监督模式</label>
+  <select id="mode">
+    <option value="warning">警告模式（弹窗提醒，测试推荐）</option>
+    <option value="strict">严苛模式（直接自动关闭页面）</option>
+    <option value="relaxed">宽松模式（放宽标准 + 弹窗提醒）</option>
+  </select>
+
+  <label>API Endpoint</label>
+  <input type="text" id="endpoint" placeholder="http://127.0.0.1:8000/v1/chat/completions" />
+  <div id="permStatus" class="hint"></div>
+
+  <label>API Key（本地模型可留空）</label>
+  <input type="password" id="apiKey" placeholder="sk-..." />
+
+  <label>模型名称</label>
+  <input type="text" id="model" placeholder="qwen-27b" />
+
+  <label>UP 主白名单（逗号分隔）</label>
+  <textarea id="whitelistUPs" rows="2"></textarea>
+
+  <button id="save">保存并授权 API 域名</button>
+  <div id="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
